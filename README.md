@@ -4,7 +4,17 @@
 
 给一条带原声的 MP4 和同版 SRT，生成可编辑的 Markdown 音效分镜。核对画面和台词后，试听一段，再导出**独立音效轨**和**混音预览**。可以让 AI 助手协助编排，也可以独立使用本地浏览器制作台或命令行。
 
-例如，四张卡片依次出现时，前三张用同一声[轻扣](.agents/skills/video-sfx/assets/sounds/fx-rule.wav)，最后一张显示“全部完成”时换成[收紧的按扣](.agents/skills/video-sfx/assets/sounds/fx-rule-end.wav)。如果原声已有清楚的点击，就在分镜里留白。
+## 同一段口播，三种音效
+
+**[▶ 试听三版连播（23.7 秒）](https://github.com/NoahStepheno/video-sfx-skill/raw/refs/heads/main/examples/voiceover/comparison.mp4)** · [仓库内的 MP4（2.7 MB）](examples/voiceover/comparison.mp4)
+
+打开声音，听同一段 7.9 秒的真人口播。先看红色成本柱升起，再听“净亏损”三个字。哪一版让你更容易听清金额？
+
+[![三版连播时间表。0 秒只听人声和配乐，7.9 秒起听原版 Remotion 音效，15.8 秒起听 Video SFX 的木质轻叩、低音渐起和沉重落底。](examples/voiceover/comparison.svg)](examples/voiceover/comparison.mp4)
+
+三版都保留人声和配乐。第二版沿用原剪辑的 Remotion 预设，第三版用 Video SFX 的实录拟音，人工核对了[收入](.agents/skills/video-sfx/assets/sounds/fx-badge.wav)、[成本](.agents/skills/video-sfx/assets/sounds/fx-cost.wav)和[净亏损](.agents/skills/video-sfx/assets/sounds/fx-deficit.wav)三个落点。此片参与过[音效设计验证](docs/音效优化与验证计划.md)，展示的是审阅后的效果。
+
+## 选择编排风格
 
 - **克制叙事**是默认风格。少量提示转折或揭晓，保留语气和停顿。
 - **科技口播（实验）**根据核实过的动作时间编排连续点音。一句话可有多个动作，一个动作也可跨句。没有动作表时先生成待核分镜。
@@ -88,4 +98,4 @@ python3 .agents/skills/video-sfx/scripts/sfx.py full "videos/制作"
 
 ## 许可
 
-项目代码和文档采用 [MIT](LICENSE)。原创合成音使用 CC0 1.0，实录拟音由三套 CC0 录音加工而成，详见[音效来源与许可](.agents/skills/video-sfx/assets/README.md)。第三方工具和用户素材各自适用原有许可。
+项目代码和文档采用 [MIT](LICENSE)。原创合成音使用 CC0 1.0，实录拟音由三套 CC0 录音加工而成，详见[音效来源与许可](.agents/skills/video-sfx/assets/README.md)。口播对比视频中的画面、人声、配乐及第三方素材各自适用原有许可。

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="366" viewBox="0 0 1120 366" role="img" aria-labelledby="title desc">
+  <title id="title">One voiceover, three mixes</title>
+  <desc id="desc">All three mixes keep the narration and music. The original Remotion mix adds two cues. Video SFX adds three.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#211c35"/>
+      <stop offset="1" stop-color="#0e0e18"/>
+    </linearGradient>
+    <path id="voice" fill="none" stroke="#706985" stroke-width="3" stroke-linecap="round" d="M296 -3v6 M302 -3v6 M308 -4v8 M314 -14v28 M320 -8v16 M326 -9v18 M332 -13v26 M338 -10v20 M344 -8v16 M350 -5v10 M356 -8v16 M362 -8v16 M368 -5v10 M374 -10v20 M380 -12v24 M386 -8v16 M392 -8v16 M398 -6v12 M404 -4v8 M410 -4v8 M416 -3v6 M422 -5v10 M428 -5v10 M434 -4v8 M440 -12v24 M446 -10v20 M452 -10v20 M458 -11v22 M464 -7v14 M470 -7v14 M476 -5v10 M482 -7v14 M488 -7v14 M494 -5v10 M500 -6v12 M506 -7v14 M512 -5v10 M518 -6v12 M524 -6v12 M530 -4v8 M536 -3v6 M542 -4v8 M548 -4v8 M554 -3v6 M560 -3v6 M566 -5v10 M572 -4v8 M578 -3v6 M584 -3v6 M590 -4v8 M596 -4v8 M602 -15v30 M608 -8v16 M614 -10v20 M620 -8v16 M626 -10v20 M632 -7v14 M638 -10v20 M644 -9v18 M650 -5v10 M656 -9v18 M662 -9v18 M668 -7v14 M674 -8v16 M680 -3v6 M686 -7v14 M692 -7v14 M698 -8v16 M704 -6v12 M710 -6v12 M716 -4v8 M722 -3v6 M728 -3v6 M734 -4v8 M740 -3v6 M746 -3v6 M752 -5v10 M758 -11v22 M764 -15v30 M770 -8v16 M776 -7v14 M782 -8v16 M788 -9v18 M794 -8v16 M800 -11v22 M806 -7v14 M812 -9v18 M818 -7v14 M824 -4v8 M830 -9v18 M836 -7v14 M842 -7v14 M848 -6v12 M854 -6v12 M860 -6v12 M866 -4v8 M872 -4v8 M878 -4v8 M884 -3v6 M890 -3v6 M896 -5v10 M902 -4v8 M908 -3v6 M914 -3v6 M920 -6v12 M926 -14v28 M932 -9v18 M938 -5v10 M944 -12v24 M950 -5v10 M956 -8v16 M962 -6v12 M968 -5v10 M974 -9v18 M980 -9v18 M986 -7v14 M992 -6v12 M998 -9v18 M1004 -6v12 M1010 -6v12 M1016 -6v12 M1022 -4v8 M1028 -3v6 M1034 -4v8 M1040 -4v8 M1046 -3v6 M1052 -3v6 M1058 -4v8 M1064 -4v8"/>
+  </defs>
+  <rect width="1120" height="366" rx="22" fill="url(#bg)"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#faf8ff">
+    <circle cx="57" cy="51" r="24" fill="#d6bfff"/>
+    <path d="M51 40l17 11-17 11Z" fill="#211931"/>
+    <text x="100" y="61" font-size="30" font-weight="650">Listen</text>
+    <text x="276" y="60" fill="#c0b7d4" font-size="23" text-anchor="end">23.7 s</text>
+    <text x="418" y="60" text-anchor="middle" font-size="25" font-weight="600" fill="#e5def5">Revenue</text>
+    <path d="M418 77V338" stroke="#534a69" stroke-dasharray="4 6"/>
+    <text x="667" y="60" text-anchor="middle" font-size="25" font-weight="600" fill="#e5def5">Costs</text>
+    <path d="M667 77V338" stroke="#534a69" stroke-dasharray="4 6"/>
+    <text x="930" y="60" text-anchor="middle" font-size="25" font-weight="600" fill="#e5def5">Net loss</text>
+    <path d="M930 77V338" stroke="#534a69" stroke-dasharray="4 6"/>
+    <path d="M34 94H1086M34 178H1086M34 262H1086" stroke="#39344b"/>
+    <text x="38" y="145" font-size="23" font-weight="600" fill="#e8e4f3">No SFX</text>
+    <text x="270" y="144" text-anchor="end" font-size="19" fill="#b4acc7" font-family="monospace">00:00.0</text>
+    <use href="#voice" y="136"/>
+    <rect x="562" y="112" width="210" height="48" rx="12" fill="#343044" stroke="#e8e4f3" stroke-opacity=".55"/>
+    <text x="667" y="144" font-size="23" font-weight="550" text-anchor="middle" fill="#e8e4f3">Voice + music</text>
+    <text x="38" y="229" font-size="23" font-weight="600" fill="#92dbec">Without Skill</text>
+    <text x="270" y="228" text-anchor="end" font-size="19" fill="#b4acc7" font-family="monospace">00:07.9</text>
+    <use href="#voice" y="220"/>
+    <rect x="562" y="196" width="210" height="48" rx="12" fill="#1f3b49" stroke="#92dbec" stroke-opacity=".55"/>
+    <text x="667" y="228" font-size="23" font-weight="550" text-anchor="middle" fill="#92dbec">Digital cue</text>
+    <rect x="825" y="196" width="210" height="48" rx="12" fill="#1f3b49" stroke="#92dbec" stroke-opacity=".55"/>
+    <text x="930" y="228" font-size="23" font-weight="550" text-anchor="middle" fill="#92dbec">Record scratch</text>
+    <text x="38" y="313" font-size="23" font-weight="600" fill="#d6baff">With Skill</text>
+    <text x="270" y="312" text-anchor="end" font-size="19" fill="#b4acc7" font-family="monospace">00:15.8</text>
+    <use href="#voice" y="304"/>
+    <rect x="313" y="280" width="210" height="48" rx="12" fill="#392a53" stroke="#d6baff" stroke-opacity=".55"/>
+    <text x="418" y="312" font-size="23" font-weight="550" text-anchor="middle" fill="#d6baff">Wood tap</text>
+    <rect x="562" y="280" width="210" height="48" rx="12" fill="#392a53" stroke="#d6baff" stroke-opacity=".55"/>
+    <text x="667" y="312" font-size="23" font-weight="550" text-anchor="middle" fill="#d6baff">Bass rise</text>
+    <rect x="825" y="280" width="210" height="48" rx="12" fill="#392a53" stroke="#d6baff" stroke-opacity=".55"/>
+    <text x="930" y="312" font-size="23" font-weight="550" text-anchor="middle" fill="#d6baff">Low impact</text>
+  </g>
+</svg>

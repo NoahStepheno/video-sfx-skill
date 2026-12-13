@@ -4,6 +4,18 @@
 
 Video SFX adds sound effects to Chinese-language narration videos. Start with an **MP4 with audio** and **matching SRT subtitles**. Review a Markdown cue sheet, audition a short mix, then export a separate effects track and a mixed video. The interface, cue sheets and detailed guides are in Chinese.
 
+## One voiceover, three mixes
+
+**[▶ Listen to all three mixes (23.7 seconds)](https://github.com/NoahStepheno/video-sfx-skill/raw/refs/heads/main/examples/voiceover/comparison.mp4)** · [MP4 in this repository (2.7 MB)](examples/voiceover/comparison.mp4)
+
+The same 7.9 seconds of Mandarin narration play three times. Watch the red cost bar rise, then listen as the net loss appears. Which mix makes the figures easiest to hear?
+
+[![At 0 seconds, hear the voice and music alone. At 7.9 seconds, hear the original Remotion effects. At 15.8 seconds, hear the Video SFX wood tap, bass rise and low impact.](examples/voiceover/comparison.en.svg)](examples/voiceover/comparison.mp4)
+
+All three mixes keep the voice and music. The second uses the original edit’s Remotion presets. The third uses Video SFX Foley timed by hand to [revenue](.agents/skills/video-sfx/assets/sounds/fx-badge.wav), [costs](.agents/skills/video-sfx/assets/sounds/fx-cost.wav) and [net loss](.agents/skills/video-sfx/assets/sounds/fx-deficit.wav). This reviewed example was part of [development testing](docs/音效优化与验证计划.md).
+
+## Choose a style
+
 Use the local browser studio, run the CLI, or ask a coding assistant to review timing and revise the cue sheet. The default style makes sparse suggestions. The experimental `tech` style accepts a CSV of verified actions, including multiple events per subtitle. Without that CSV, it leaves the cues pending review. The tool does not separate an existing mix or compose music.
 
 ## Run from source
@@ -41,4 +53,4 @@ The source workflow has been tested on Apple Silicon. Windows x64 packages and G
 
 See the [contribution guide](CONTRIBUTING.md), [build instructions](docs/development.md), [security policy](SECURITY.md), [code of conduct](CODE_OF_CONDUCT.md) and [changelog](CHANGELOG.md).
 
-Code and documentation use the [MIT License](LICENSE). The 25 synthetic sounds are CC0 1.0. The 24 layered Foley effects use CC0 recordings. See the [audio credits](.agents/skills/video-sfx/assets/README.md) for sources. Third-party tools and personal media retain their own terms.
+Code and documentation use the [MIT License](LICENSE). The 25 synthetic sounds are CC0 1.0. The 24 layered Foley effects use CC0 recordings. See the [audio credits](.agents/skills/video-sfx/assets/README.md) for sources. The footage, narration, music and third-party assets in the comparison video retain their original terms.
