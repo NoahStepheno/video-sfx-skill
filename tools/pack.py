@@ -51,6 +51,10 @@ def stage(name):
     if path.exists():
         shutil.rmtree(path)
     (path / "licenses").mkdir(parents=True)
+    shutil.copyfile(ROOT / "LICENSE", path / "licenses/VideoSFX.txt")
+    shutil.copyfile(SKILL / "assets/README.md", path / "licenses/Audio-Credits.md")
+    for catalog in ("library.csv", "foley.csv"):
+        shutil.copyfile(SKILL / "assets" / catalog, path / "licenses" / catalog)
     shutil.copyfile(ROOT / "tools/使用说明.md", path / "使用说明.md")
     return path
 

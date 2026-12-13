@@ -1,0 +1,44 @@
+# Video SFX
+
+[简体中文](README.md) · [Worked example](examples/README.md) · [CLI reference](.agents/skills/video-sfx/references/workflow.md)
+
+Video SFX adds sound effects to Chinese-language narration videos. Start with an **MP4 with audio** and **matching SRT subtitles**. Review a Markdown cue sheet, audition a short mix, then export a separate effects track and a mixed video. The interface, cue sheets and detailed guides are in Chinese.
+
+Use the local browser studio, run the CLI, or ask a coding assistant to review timing and revise the cue sheet. The default style makes sparse suggestions. The experimental `tech` style accepts a CSV of verified actions, including multiple events per subtitle. Without that CSV, it leaves the cues pending review. The tool does not separate an existing mix or compose music.
+
+## Run from source
+
+Install Python 3.9+ and put `ffmpeg` and `ffprobe` on your `PATH`. Use an [FFmpeg build](https://ffmpeg.org/download.html) with libx264, AAC, PCM and audio/video filters. The core workflow needs no third-party Python packages. On Windows use `py -3` in place of `python3`.
+
+```sh
+git clone https://github.com/NoahStepheno/video-sfx-skill.git
+cd video-sfx-skill
+python3 .agents/skills/video-sfx/scripts/sfx.py doctor
+python3 .agents/skills/video-sfx/scripts/sfx.py studio
+```
+
+The browser studio listens on loopback. Choose your MP4 and SRT, then click **生成音效初稿** to draft cues. Review the original audio and frames before clicking **制作样片** for a sample or **导出全片** for the full export. Close the service with **退出制作台**.
+
+For Codex, open this repo or copy the complete [.agents/skills/video-sfx](.agents/skills/video-sfx/) directory to the same path in your workspace. Ask `$video-sfx` to prepare a cue sheet first. Check your assistant's data settings before sharing footage.
+
+## CLI workflow
+
+Place your files under `videos/` or replace the paths below. For a synthetic input, follow the commands in the [two-second example](examples/README.md).
+
+```sh
+python3 .agents/skills/video-sfx/scripts/sfx.py plan videos/input.mp4 videos/input.srt --out videos/project
+# Review videos/project/音效分镜.md before continuing.
+python3 .agents/skills/video-sfx/scripts/sfx.py check videos/project
+python3 .agents/skills/video-sfx/scripts/sfx.py sample videos/project --seconds 25
+python3 .agents/skills/video-sfx/scripts/sfx.py full videos/project
+```
+
+Find the full export under `videos/project/版本/vNNNN/全片/`. Align `独立音效.wav` (48 kHz, 24-bit mono PCM) to time zero in your editor. `完整预览.mp4` copies the first video stream and mixes the first original audio stream with the effects as stereo AAC. `复核.md` lists timing, peaks and overlaps. Keep the original MP4 and the entire project, including `.sfx/`, to resume work.
+
+The source workflow has been tested on Apple Silicon. Windows x64 packages and Google Antigravity still need verification on their target systems. Local preview packages are excluded from Git.
+
+## Project resources
+
+See the [contribution guide](CONTRIBUTING.md), [build instructions](docs/development.md), [security policy](SECURITY.md), [code of conduct](CODE_OF_CONDUCT.md) and [changelog](CHANGELOG.md).
+
+Code and documentation use the [MIT License](LICENSE). The 25 synthetic sounds are CC0 1.0. The 24 layered Foley effects use CC0 recordings. See the [audio credits](.agents/skills/video-sfx/assets/README.md) for sources. Third-party tools and personal media retain their own terms.

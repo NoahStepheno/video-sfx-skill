@@ -1,6 +1,10 @@
 # 内置音效
 
-内置 25 个原创合成音效与 24 个实录分层拟音。前者由仓库的 `tools/design_bank.py` 生成，编入 `library.csv`。后者保留独立的 [foley.csv](foley.csv) 和 `fx-` 编号，重建合成库不会改动它们。两组均在 `sounds/` 下提供，原合成库按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 提供。用户的片源、人声、个人库及第三方工具不在此声明内。
+内置 25 个原创合成音效与 24 个实录分层拟音。Skill 中的 WAV 位于 `assets/sounds/`，代码和文档的 MIT 许可与音效来源分别列明。
+
+- [原创合成音效](library.csv)由仓库的 `tools/design_bank.py` 生成，按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 提供。
+- [实录拟音](foley.csv)采用下表列出的 CC0 录音制作，编号以 `fx-` 开头。重建合成库不会改动它们。
+- 用户的片源、人声、个人库及第三方工具不在上述声明内。
 
 ## 实录拟音
 
