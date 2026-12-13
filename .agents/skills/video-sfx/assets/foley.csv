@@ -1,0 +1,25 @@
+id,类别,名称,意图,时长ms,落点ms,峰值dBFS,来源
+fx-counter,实录拟音,计数滚轮,金额或分数加速滚动到锁定，留足前奏,744,433,-13.4,CC0 采样分层 · 见 assets/README.md
+fx-stamp,实录拟音,重盖章,印章落下或状态确认,696,233,-13.0,CC0 采样分层 · 见 assets/README.md
+fx-unfold,实录拟音,展开过渡,大幅展开，转入口播,543,333,-16.5,CC0 采样分层 · 见 assets/README.md
+fx-sign,实录拟音,卡片推入,纸面擦过，木质回弹,510,200,-13.7,CC0 采样分层 · 见 assets/README.md
+fx-flip,实录拟音,卡片翻面,同一牌面变值，短于推入,388,200,-13.4,CC0 采样分层 · 见 assets/README.md
+fx-slide,实录拟音,卡片滑移,画面收缩或侧滑,366,167,-14.6,CC0 采样分层 · 见 assets/README.md
+fx-off,实录拟音,突然断开,界面消失或连接断开,510,200,-13.6,CC0 采样分层 · 见 assets/README.md
+fx-tag,实录拟音,标签弹出,小数字出现，单次短弹,254,67,-15.5,CC0 采样分层 · 见 assets/README.md
+fx-zero,实录拟音,木器沉落,物件放下或数值归零,517,67,-13.9,CC0 采样分层 · 见 assets/README.md
+fx-revenue,实录拟音,计数进账,金额上升或积分结算，钱币收尾,1236,867,-13.7,CC0 采样分层 · 见 assets/README.md
+fx-gems,实录拟音,宝石轻碰,奖励到账或亮点出现,426,67,-14.2,CC0 采样分层 · 见 assets/README.md
+fx-pay,实录拟音,操作短扣,连续解锁或确认，复用音色,359,133,-13.4,CC0 采样分层 · 见 assets/README.md
+fx-badge,实录拟音,木质轻叩,分步出现的同类信息卡,221,33,-14.6,CC0 采样分层 · 见 assets/README.md
+fx-total,实录拟音,滚动收束,计数接近终值，接续轻叩,787,567,-13.0,CC0 采样分层 · 见 assets/README.md
+fx-surge,实录拟音,冲顶曲线,曲线加速，终点提亮,1144,833,-13.0,CC0 采样分层 · 见 assets/README.md
+fx-paper,实录拟音,文件展开,文件或卡片展开,577,267,-15.5,CC0 采样分层 · 见 assets/README.md
+fx-mark,实录拟音,纸面划记,框选或原文高亮，短摩擦,354,167,-15.0,CC0 采样分层 · 见 assets/README.md
+fx-cost,实录拟音,低音渐起,压力或成本上升，低频渐重,858,400,-13.7,CC0 采样分层 · 见 assets/README.md
+fx-deficit,实录拟音,沉重落底,负面结果落定，预留低频尾音,792,333,-13.0,CC0 采样分层 · 见 assets/README.md
+fx-bar,实录拟音,条形伸展,对比图横向增长到顶,621,433,-15.7,CC0 采样分层 · 见 assets/README.md
+fx-rule,实录拟音,清脆按扣,步骤勾选或规则逐条列出，组内复用,377,67,-14.6,CC0 采样分层 · 见 assets/README.md
+fx-rule-end,实录拟音,按扣收紧,整组完成或状态锁定，增加闭合重量,377,67,-13.4,CC0 采样分层 · 见 assets/README.md
+fx-gate,实录拟音,闸门下沉,通道收窄，落闸前先滑动,1225,767,-14.2,CC0 采样分层 · 见 assets/README.md
+fx-bolt,实录拟音,锁舌扣住,卡住或锁死的重读音节,410,100,-13.7,CC0 采样分层 · 见 assets/README.md

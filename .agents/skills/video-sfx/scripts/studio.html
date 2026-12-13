@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video SFX · 口播音效制作台</title>
+<style>
+:root{--paper:#f6f6f1;--ink:#172e2b;--dim:#62746e;--line:#d7dfda;--green:#126c58;--accent:#b4f0c4;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:auto;max-width:1390px;padding:0 4.5vw 40px;font:14px/1.65 -apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif}
+header,.row,.spread,nav{display:flex;gap:10px;align-items:center}header,.spread{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid var(--line)}.logo{font-size:19px;font-weight:700;letter-spacing:-.5px}.bars{display:inline-flex;align-items:center;gap:3px}.bars i{width:3px;background:var(--green);border-radius:3px}
+h1{font-size:clamp(24px,2.4vw,34px);line-height:1.35;letter-spacing:-1px;margin:6px 0}h2{margin:0;font-size:17px}small,.muted,p,summary{color:var(--dim)}small{font-size:12px}p{margin:6px 0 16px}button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;background:white;padding:8px 12px;min-width:0}button,select,summary{cursor:pointer}button{white-space:nowrap;font-weight:550}button:hover{border-color:var(--green);color:var(--green)}button:disabled{opacity:.5;cursor:wait}button.primary{background:var(--green);color:white;border-color:transparent}button.primary:hover{background:#084b3c}button.text{border:0;color:var(--green);background:transparent;padding:6px}
+input{width:100%;flex:1}input:focus,textarea:focus,select:focus{outline:2px solid #7dbda7;outline-offset:1px}label{display:block;margin:14px 0 5px;font-weight:600}label small{font-weight:400;margin-left:6px}
+main{display:grid;grid-template-columns:minmax(300px,32%) minmax(0,1fr);gap:24px;align-items:start}section,.card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:23px}aside .card{margin-bottom:16px}details{border-top:1px solid var(--line);margin-top:16px;padding-top:13px}summary{font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.9 var(--mono)}
+.top{padding:24px 0}.top small{font-family:var(--mono);letter-spacing:1.8px;color:var(--green)}.wide{width:100%;margin-top:20px}.tag{color:var(--green);background:#e6f4e9;padding:4px 11px;border-radius:20px;font-size:12px}#status{font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap;max-width:45%;text-align:right}#status.error{color:#ac3626;font-weight:600}
+#empty{padding:0;overflow:hidden}.hero{background:#113b36;color:#f6f7e8;padding:30px 30px 20px}.hero small{color:var(--accent);letter-spacing:2px}.hero h2{font-size:24px;margin-top:10px}.hero svg{width:100%;height:125px;display:block;margin:20px 0 0}.ticks{font:12px var(--mono);color:#afcbc1}.steps{padding:4px 28px 12px}.step{display:flex;gap:22px;padding:20px 0;align-items:baseline}.step+.step{border-top:1px solid var(--line)}.step b{font:16px var(--mono);color:var(--green)}.step p{margin:4px 0 0}.step strong{font-size:16px}.tabs{margin:18px 0 12px;border-bottom:1px solid var(--line)}.tabs button{border:0;background:none;color:var(--dim);border-radius:0;border-bottom:2px solid transparent}.tabs button.on{color:var(--green);border-bottom-color:var(--green)}
+textarea{width:100%;height:390px;resize:vertical;font:13px/1.8 var(--mono);background:#fbfcf9}#timeline{max-height:430px;overflow:auto;padding-right:9px}#timeline h3{font-size:15px;background:#f0f5ef;padding:8px 12px;border-radius:6px}article{padding:9px 5px;border-bottom:1px solid #ebefea}article p{margin:4px 0;font-size:13px}.time{color:var(--green);font:12px var(--mono)}#output{padding:18px 0 0}video,audio{display:block;width:100%;max-height:360px;background:#111;border-radius:9px;margin:10px 0}audio{height:38px;background:none}.wrap{flex-wrap:wrap}.ell{overflow-wrap:anywhere}#path{font-size:12px}#start{max-width:140px}#seconds{max-width:85px}#work .row{gap:7px}[hidden]{display:none!important}
+@media(max-width:850px){main{grid-template-columns:1fr}.top{display:block}#status{max-width:100%;text-align:left;margin-top:10px}.tag{display:none}body{padding:0 15px 25px}section,.card{padding:16px}}
+</style>
+<header><div class="row logo"><span class="bars" aria-hidden="true"><i style="height:9px"></i><i style="height:19px"></i><i style="height:28px"></i><i style="height:14px"></i><i style="height:22px"></i><i style="height:10px"></i></span>Video SFX</div><div class="row"><span class="tag">●　仅本机处理</span><button class="text" id="quit">退出制作台</button></div></header>
+<div class="spread top"><div><small>SOUND DESIGN　/　01</small><h1>口播音效制作台</h1></div><div id="status" role="status">正在检查本地音频工具…</div></div>
+<main>
+<aside>
+<div class="card"><div class="spread"><h2>项目素材</h2><button class="text" id="open">打开已有项目</button></div>
+<label for="movie">原片 <small>MP4</small></label><div class="row"><input id="movie" placeholder="选择有口播的原片"><button data-pick="movie">选择</button></div>
+<label for="subs">原字幕 <small>SRT</small></label><div class="row"><input id="subs" placeholder="同版本的字幕"><button data-pick="subs">选择</button></div>
+<label for="board">视频分镜 <small>可选 · 仅 Markdown</small></label><div class="row"><input id="board" placeholder="原稿将保留"><button data-pick="board">选择</button></div>
+<label for="style">音效风格</label><select id="style" style="width:100%"><option value="">克制叙事（默认）或沿用已有项目</option><option value="tech">科技口播（实验）</option></select>
+<div id="actionPanel" hidden><label for="actions">已核对的动作 <small>可选 · CSV</small></label><div class="row"><input id="actions" placeholder="留空先生成待核分镜"><button data-pick="actions">选择</button></div><small>只给已确认的动作配声。可在首次手改前补填动作表，重新生成初稿。</small></div>
+<details><summary>保存位置、字幕校时与个人素材库</summary>
+<label for="folder">项目目录</label><div class="row"><input id="folder" placeholder="默认保存在原片旁"><button data-pick="folder">选择</button></div>
+<label for="offset">字幕偏移 <small>毫秒，正值延后</small></label><input id="offset" type="number" step="1" value="0">
+<label for="library">个人素材目录</label><div class="row"><input id="library" placeholder="可选"><button data-pick="library">选择</button></div>
+<button id="remember" class="text" hidden>加入当前项目并记住目录</button>
+</details>
+<button id="plan" class="primary wide">生成音效初稿</button>
+</div>
+<div class="card" id="audition" hidden><h2>试听音色</h2><p>单独试听会提高电平，混音时按分镜设置。</p><div class="row"><select id="tone" aria-label="选择素材" style="flex:1"></select><button id="listen">试听</button></div><audio controls hidden id="toneAudio"></audio></div>
+<div class="card"><h2>从助手接手</h2><p>打开项目后，导入助手为同一份原片和字幕设计的音效分镜。</p><div class="row"><input id="score" placeholder="音效分镜.md"><button data-pick="score">选择</button></div>
+<button id="import" class="wide">校验并导入 Markdown</button></div>
+</aside>
+<section id="empty"><div class="hero"><small>01　/　03　　听觉叙事</small><h2>从一句话，找到声音的落点。</h2>
+<svg viewBox="0 0 600 115" preserveAspectRatio="none" aria-hidden="true" id="wave"></svg><div class="spread ticks"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span><span>00:25</span></div></div>
+<div class="steps"><div class="step"><b>01</b><div><strong>看分镜，决定哪里留白</strong><p>本地初稿提供候选。让助手对照原片审看画面和语气，或自行修改 Markdown。</p></div></div>
+<div class="step"><b>02</b><div><strong>试听一段 20–30 秒的混音</strong><p>可指定起点，单听新增音效，再回到画面确认人声清楚。</p></div></div>
+<div class="step"><b>03</b><div><strong>导出完整预览与独立音效轨</strong><p>保留原声，另存混音 MP4 和 48 kHz / 24 位 WAV。也可以跳过试听直接导出。</p></div></div></div></section>
+<section id="work" hidden>
+<div class="spread wrap"><h2 id="title" class="ell"></h2><button class="text" id="show">打开项目目录 ↗</button></div><div id="path" class="muted ell"></div>
+<nav class="tabs"><button data-tab="timeline" class="on">分段审阅</button><button data-tab="body">编辑 Markdown</button><button data-tab="history">校时与版本</button></nav>
+<div id="timeline"></div>
+<div id="editor" hidden><textarea id="body" spellcheck="false" aria-label="Markdown 分镜"></textarea><div class="spread"><button class="text" id="catalog">显示素材编号</button><button id="save">校验并保存</button></div><pre hidden id="sounds"></pre></div>
+<div id="history" hidden><pre id="timing"></pre><div class="row"><select id="versions" aria-label="历史版本"></select><button id="restore">恢复该版分镜</button></div><pre id="records"></pre></div>
+<hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
+<div class="spread wrap"><div class="row"><input id="start" placeholder="自动选段" aria-label="开始秒数"><input id="seconds" min="20" max="30" type="number" value="25" aria-label="样片秒数">秒</div><div class="row"><button id="sample">制作样片</button><button class="primary" id="full">导出全片</button></div></div>
+<small>导出会保存当前分镜。请先核对画面落点、声音与字幕偏移。</small>
+<div id="output" hidden><h2 id="report"></h2><video controls playsinline id="video"></video><strong>单听新增音效</strong><audio controls id="audio"></audio><small class="ell" id="where"></small></div>
+</section>
+</main>
+<script>
+const $=s=>document.getElementById(s), buttons=document.querySelectorAll('button');
+let state={},busy=false,dirty=false;
+for(let i=0;i<150;i++){let x=i*4,env=[23,63,76,105,121].reduce((v,p)=>v+Math.exp(-(((i-p)/6)**2)),0),h=(7+env*89)*(.56+Math.abs(Math.sin(i*7.12))*.53);$('wave').innerHTML+='<rect fill="'+(i>94&&i<115?'#bef3a9':'#63b79b')+'" x="'+x+'" y="'+(58-h/2)+'" width="2.4" rx="1" height="'+h+'"/>'}
+function message(s,err=false){$('status').textContent=s;$('status').classList.toggle('error',err)}
+function add(parent,tag,text,cls=''){let e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e}
+function timeline(){
+ let t=$('timeline'),lines=$('body').value.split('\n'),subs={},sounds=Object.fromEntries(state.sounds||[]);t.replaceChildren();
+ const rows=lines.map(line=>line.split('|').slice(1,-1).map(x=>x.trim().replaceAll('<br>',' ').replaceAll('&#124;','|').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')));
+ for(const cells of rows)if(cells.length===3&&/^\d+$/.test(cells[0]))subs[cells[0]]=cells[1]+'　'+cells[2];
+ for(const [i,cells] of rows.entries()){if(lines[i].startsWith('## '))add(t,'h3',lines[i].slice(3));
+ if(cells.length===11&&cells[4].includes(':')){let a=add(t,'article','');add(a,'div',cells[0]+'　'+cells[4]+'　'+(cells[5]==='-'?'留白':(sounds[cells[5]]||cells[5])+'　'+cells[6]+' dBFS'),'time');add(a,'strong',cells[1].split(',').map(k=>subs[k]||'画面事件').join(' / '));add(a,'p', (cells[2]==='-'?'':'镜 '+cells[2]+' · ')+cells[3]+'　'+cells[10])}}
+}
+function tab(name){for(let b of document.querySelectorAll('[data-tab]')){let on=b.dataset.tab===name;b.classList.toggle('on',on);$(b.dataset.tab==='body'?'editor':b.dataset.tab).hidden=!on}if(name==='timeline')timeline()}
+async function run(op,extra={}){
+ if(busy)return;
+ if(['open','plan','restore','import','exit'].includes(op)&&dirty&&!confirm('尚有未保存的分镜修改，确定放弃这些修改吗？'))return;
+ if(op==='import'&&!state.project){message('请先生成初稿或打开已有项目。',true);return}
+ busy=true;buttons.forEach(b=>b.disabled=true);$('body').readOnly=true;
+ message(({sample:'正在制作样片…',full:'正在混音并核对全片时长…',plan:'正在分析原声和画面，生成分镜…'})[op]||'正在处理…');
+ try{
+ let d={op,project:state.project,base:state.base,...extra};
+ for(let k of ['movie','subs','board','folder','offset','library','score','start','seconds','style'])d[k]=$(k).value.trim();
+ if(d.style==='tech')d.actions=$('actions').value.trim();
+ d.version=$('versions').value;d.body=$('body').value;
+ let r=await fetch('run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}),s=await r.json();
+ if(s.error)throw Error(s.error);
+ if(op==='exit'){message(s.status);document.querySelector('main').hidden=true;return}
+ if(op==='status'){$('library').value=s.library;message(s.status);return}
+ if(op==='pick'){if(s.path)$(extra.kind).value=s.path;message(s.path?'已选择本地文件或目录。':'已取消选择。');return s.path}
+ if(op==='listen'){for(const k of ['audio','video'])$(k).pause();$('toneAudio').hidden=false;$('toneAudio').src=s.sound;$('toneAudio').play().catch(()=>{});message('单独试听 · '+d.sound);return}
+ if(op==='show'){message('已打开项目目录。');return}
+ state=s;$('title').textContent=s.title+' · '+s.style+' · '+s.version;$('path').textContent=s.project;
+ if(op!=='library'){$('body').value=s.body;dirty=false}
+ for(let k of ['timing','records'])$(k).textContent=s[k];
+ $('audition').hidden=false;$('toneAudio').pause();$('toneAudio').hidden=true;$('tone').replaceChildren();for(let x of s.sounds)add($('tone'),'option',x[1]+' · '+x[0]).value=x[0];
+ $('sounds').textContent=s.sounds.map(x=>x.join('　')+' ms').join('\n');
+ $('versions').replaceChildren();for(let v of s.versions)add($('versions'),'option',v);
+ $('empty').hidden=true;$('work').hidden=false;$('remember').hidden=false;tab('timeline');
+ $('output').hidden=!s.video;
+ for(let k of ['video','audio']){$(k).pause();$(k).removeAttribute('src');if(s[k])$(k).src=s[k];$(k).load()}
+ if(s.video){$('where').textContent=s.output;$('report').textContent=s.report;$('output').scrollIntoView({behavior:'smooth'})}
+ message(s.message||(s.video?'已导出，请复听人声与落点。':op==='plan'?'初稿就绪，请核对时间与声音。':'已载入 '+s.version+'。'));
+ }catch(e){message(e.message,true);$('status').scrollIntoView({block:'nearest'})}
+ finally{busy=false;buttons.forEach(b=>b.disabled=false);$('body').readOnly=false}
+}
+for(let b of buttons){if(b.dataset.pick)b.onclick=()=>run('pick',{kind:b.dataset.pick});else if(b.dataset.tab)b.onclick=()=>tab(b.dataset.tab);else b.onclick=()=>run(b.id)}
+$('style').onchange=()=>{$('actionPanel').hidden=$('style').value!=='tech'};
+$('open').onclick=async()=>{if(await run('pick',{kind:'folder'})){await run('open');$('folder').value=''}};
+$('listen').onclick=()=>run('listen',{sound:$('tone').value});$('quit').onclick=()=>run('exit');$('remember').onclick=()=>run('library');
+$('catalog').onclick=()=>$('sounds').hidden=!$('sounds').hidden;
+$('body').oninput=()=>dirty=true;
+window.onbeforeunload=e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}};
+run('status')
+</script></html>
