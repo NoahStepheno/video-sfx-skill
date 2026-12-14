@@ -55,6 +55,103 @@ def pcm(path):
 
 
 class StoryTests(unittest.TestCase):
+    def test_independent_taps_allow_exactly_1200ms(self):
+        rows = [
+            "A,-,-,切到全景,1,点音,-,cut,切镜",
+            "B,-,-,图标,2.199,点音,-,dot,过近",
+            "C,-,-,切回人物,2.200,点音,-,cut,恰好达标",
+            "D,-,-,按键,3.401,点音,-,press,稍晚",
+            "E,-,-,同帧,3.401,点音,-,dot,避免重复",
+            "F,-,-,标题,7.201,重音,-,title,保留重音",
+            "G,-,-,切至远景,8.401,点音,-,cut,保护重音",
+        ]
+        table = "\n".join([",".join(story.ACTION_HEADER), *rows])
+        cues = story.reviewed_actions(table, bank.builtins())
+        self.assertEqual([c.id for c in cues if c.sound != "-"], list("ACDF"))
+        self.assertIn("1.2", cues[1].reason)
+        self.assertIn("3.8", cues[-1].reason)
+
+    def test_cut_proposals_use_visual_evidence_and_tap_spacing(self):
+        subs = [
+            story.Sub(str(i), t, t + 700, text)
+            for i, (t, text) in enumerate(
+                [
+                    (500, "看看窗外"),
+                    (1699, "路上有人"),
+                    (1700, "回到店内"),
+                    (3000, "继续聊聊"),
+                    (4500, "这里不变"),
+                    (6000, "口播说切镜"),
+                    (7500, "拿起手机"),
+                ]
+            )
+        ]
+        board = """| 镜号 | 台词 | 画面 |
+|---|---|---|
+| 1 | 看看窗外 | 普通切镜 |
+| 2 | 路上有人 | 硬切街道 |
+| 3 | 回到店内继续聊聊 | 镜头切换到室内 |
+| 4 | 这里不变 | 不切换镜头 |
+| 5 | 拿起手机 | 切回手部 |
+"""
+        analysis = ([], [-3.0] * 74 + [-1.0] * 4, {6000: 80})
+        args = (subs, board, 9000, bank.builtins(), 0, analysis)
+        cues = story.design(*args)
+        self.assertEqual(
+            [(c.at, c.sound) for c in cues if c.sound != "-"],
+            [(500, "cut"), (1700, "cut")],
+        )
+        self.assertIn("1.2", cues[1].reason)
+        self.assertIn("强峰值", cues[-1].reason)
+        self.assertTrue(all(c.sound == "-" for c in story.design(*args, style="tech")))
+
+    def test_caption_accent_wins_over_nearby_independent_taps(self):
+        catalog = bank.builtins()
+        table = (SCRIPTS.parent / "references/caption-actions.csv").read_text(
+            encoding="utf8"
+        )
+        header, first, second, third = table.splitlines()
+        for n in (0, 1, 2):
+            taps = [first, second]
+            for i in range(n):
+                taps[i] = taps[i].replace("点音", "留白")
+            # File order must not determine the winner.
+            rows = "\n".join([header, third, *taps])
+            cues = story.reviewed_actions(rows, catalog)
+            self.assertEqual([c.at for c in cues], [4800, 5600, 6933])
+            self.assertEqual([c.sound for c in cues], ["-", "-", "knock"])
+            for cue in cues[n:2]:
+                self.assertIn("T3", cue.reason)
+                self.assertIn(story.stamp(6933), cue.reason)
+            self.assertEqual(cues[-1].db, catalog["knock"].db)
+        no_accent = table.replace("重音", "待核")
+        for rows in [no_accent, table + "K,-,-,自带强调,6.933,已有,-,-,原声有提示\n"]:
+            cues = story.reviewed_actions(rows, catalog)
+            self.assertEqual([c.id for c in cues if c.sound != "-"], ["T1"])
+
+    def test_caption_priority_boundaries_and_groups(self):
+        rows = [
+            "A,-,-,第一条,1,点音,-,dot,与重音间隔正好达标",
+            "B,-,-,结果,4.800,重音,-,knock,强调结果",
+            "C,-,-,提示,9,点音,-,dot,与重音同帧",
+            "D,-,-,结论,9,重音,-,felt,同帧只留一声",
+            "E,-,-,提示,13,点音,-,dot,独立提示",
+            "F,-,-,卡片,17,点音,卡,card,连续动作",
+            "G,-,-,末张,17.2,重音,卡,knock,收束",
+            "H,-,-,下段,17.5,重音,-,title,不能打断收束",
+            "I,-,-,提示,22,点音,-,dot,下一动作距此不足间隔",
+            "J,-,-,普通字幕,23,留白,-,-,保留原声",
+            "K,-,-,标题,25.799,重音,-,felt,最后强调",
+            "L,-,-,提示,30,点音,-,dot,不跨过动作组预留",
+            "M,-,-,第一项,31,点音,步骤,card,分组边界",
+            "N,-,-,下一段,32,重音,-,title,与前组分开审查",
+        ]
+        table = "\n".join([",".join(story.ACTION_HEADER), *rows])
+        cues = story.reviewed_actions(table, bank.builtins())
+        self.assertEqual([c.id for c in cues if c.sound != "-"], list("ABDEFGKL"))
+        self.assertIn("G", cues[7].reason)
+        self.assertIn(story.stamp(17200), cues[7].reason)
+
     def test_recorded_foley_marks_and_rules(self):
         import wave
 
@@ -523,6 +620,20 @@ class MediaTests(unittest.TestCase):
         self.assertRaises(ValueError, create, movie, sub, dest, style="restrained")
         repeat.restore(version)
         self.assertEqual(pcm(repeat.render(True)[1]), original)
+
+    def test_caption_priority_render_and_manual_override(self):
+        table = SCRIPTS.parent / "references/caption-actions.csv"
+        p = self.project(style="tech", actions=table)
+        original = pcm(p.render(True)[1])
+        self.assertFalse(any(original[: 6900 * 144]))
+        self.assertTrue(any(original[6900 * 144 : 7300 * 144]))
+        p.edit("T3", sound="-", reason="改由线索引导")
+        p.edit("T1", sound="glint", reason="改为突出线索")
+        reopened = self.project(style="tech", actions=table)
+        self.assertEqual(reopened.body, p.body)
+        revised = pcm(reopened.render(True)[1])
+        self.assertTrue(any(revised[4700 * 144 : 5100 * 144]))
+        self.assertFalse(any(revised[5100 * 144 :]))
 
     def test_tech_no_guesses_or_duplicate_contacts(self):
         p = self.project(style="tech", board=self.board)

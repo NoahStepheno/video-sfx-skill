@@ -28,7 +28,7 @@
 
 | 情境 | 可先试的编号 | 观察什么 |
 |---|---|---|
-| 物件与画面运动 | `fx-sign` → `fx-flip`，`fx-slide`、`fx-unfold` | 推入有摩擦与回弹，翻面更短。转场只跟明显的空间变化 |
+| 物件与画面运动 | `fx-sign` → `fx-flip`，`fx-slide`、`fx-unfold` | 推入有摩擦与回弹，翻面更短。普通切镜可用轻短滑动声，避免无关的翻页声 |
 | 计数与揭晓 | `fx-counter`、`fx-total`、`fx-revenue`、`fx-surge`、`fx-bar` | 选一种运动轮廓，计数器锁定、柱顶、曲线冲顶各有不同前奏 |
 | 可重复的小动作 | `fx-tag`、`fx-badge`、`fx-pay`、`fx-gems` | 普通提示轻叩，操作完成可有金属尾音。连续听几次排查疲劳 |
 | 风险与反转 | `fx-zero`、`fx-cost` → `fx-deficit`，`fx-stamp`、`fx-off` | 区分下沉、负担抬升、结果落地、盖章和突然消失 |

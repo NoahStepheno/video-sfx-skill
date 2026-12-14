@@ -333,7 +333,32 @@ def merged(board, subs, cues, catalog):
 
 STYLES = {"restrained": "克制叙事", "tech": "科技口播（实验）"}
 ACTION_HEADER = ["编号", "字幕", "镜号", "画面", "落点", "角色", "组", "素材", "理由"]
-GAP_MS = 3800
+TAP_GAP_MS = 1200
+ACCENT_GAP_MS = 3800
+
+
+def cue_gap(previous_role, role):
+    return TAP_GAP_MS if previous_role == role == "点音" else ACCENT_GAP_MS
+
+
+def upcoming_accents(actions, existing):
+    """A run of independent taps may yield to its next independent accent.
+
+    Never look through a deliberate group. Silent rows and sounds already
+    supplied by the source cannot claim a slot in the added track.
+    """
+    reserved = {}
+    accent = None
+    for at, ident, _, _, _, role, group, key, _ in reversed(actions):
+        if key == "-" or at in existing:
+            continue
+        if group != "-":
+            accent = None
+        elif role == "重音":
+            accent = at, ident
+        elif accent and accent[0] - at < ACCENT_GAP_MS:
+            reserved[ident] = accent
+    return reserved
 
 
 def reviewed_actions(text, catalog):
@@ -360,27 +385,35 @@ def reviewed_actions(text, catalog):
 
     if not actions:
         raise ValueError("动作表没有记录，尚无确认的动作时请省略 --actions")
-    existing = {at for at, _, _, _, _, role, *_ in actions if role == "已有"}
+    actions.sort()
+    existing = {at: ident for at, ident, _, _, _, role, *_ in actions if role == "已有"}
+    reserved = upcoming_accents(actions, existing)
     cues = []
     timbres = {}
     previous = None
-    for at, ident, refs, shot, visual, role, group, key, why in sorted(actions):
+    for at, ident, refs, shot, visual, role, group, key, why in actions:
         label = role if group == "-" else f"{role} · {group}"
         db = catalog[key].db if key != "-" else -28
         if group != "-" and role == "点音" and timbres.setdefault(group, key) != key:
             raise ValueError(f"{ident} 同组点音请复用 {timbres[group]}")
         if key != "-" and at in existing:
-            why = f"原声在此处已有声音，暂缓 {key}。{why}"
+            why = f"原声已有 {existing[at]}（{stamp(at)}），暂缓 {key}。{why}"
             key = "-"
         if key != "-" and previous:
-            last, last_group, last_role = previous
+            last, last_id, last_group, last_role = previous
             # A series of taps may lead into one accent. An accent ends the exception.
             follows_tap = group != "-" and group == last_group and last_role == "点音"
-            if at == last or (at - last < GAP_MS and not follows_tap):
-                why = f"与上一处落点相同或独立强调相距不足 3.8 秒，暂缓 {key}。{why}"
+            gap = cue_gap(last_role, role)
+            if at == last or (at - last < gap and not follows_tap):
+                conflict = "落点相同" if at == last else f"间隔不足 {gap / 1000:g} 秒"
+                why = f"与 {last_id}（{stamp(last)}）{conflict}，暂缓 {key}。{why}"
                 key = "-"
+        if key != "-" and ident in reserved:
+            target, target_id = reserved[ident]
+            why = f"为重音 {target_id}（{stamp(target)}）留出空间，暂缓 {key}。{why}"
+            key = "-"
         if key != "-":
-            previous = at, group, role
+            previous = at, ident, group, role
         cues.append(Cue(ident, refs, shot, visual, at, key, db, 0, 2, 40, f"【{label}】{why}"))
     return cues
 
@@ -397,6 +430,16 @@ def apply_actions(draft, actions, catalog):
     return sorted(remaining + events, key=lambda c: c.at)
 
 
+CUT_PATTERN = r"切镜|硬切|直切|跳切|切到|切回|切至|切入|镜头切换|切换镜头"
+
+
+def ordinary_cut(visual):
+    """Use a shot description, never dialogue or a frame-difference peak alone."""
+    return bool(re.search(CUT_PATTERN, visual)) and not re.search(
+        rf"(?:不|无|没有|避免|无需|不要|未)(?:再|做|使用)?(?:{CUT_PATTERN})|静音|不加音效", visual
+    )
+
+
 def design(subs, board, ms, catalog, offset, analysis, style="restrained"):
     if style not in STYLES:
         raise ValueError("未知的项目风格")
@@ -404,24 +447,28 @@ def design(subs, board, ms, catalog, offset, analysis, style="restrained"):
     levels, peaks, changes = analysis
     cues = []
     last = -4500
+    last_role = None
     last_used = {}
     for i, s in enumerate(subs):
         a, b = s.start + offset, min(ms, s.end + offset)
         if b <= 0 or a >= ms:
             raise ValueError(f"字幕 {s.id} 超出视频，检查版本或 --offset-ms")
         a = max(0, a)
-        matches = [(k[0], k[2]) for k in links.values() if s.id in k[1]]
-        shot = "、".join(k for k, v in matches) or "-"
-        visual = " / ".join(v for k, v in matches if v) or "待核画面"
+        matches = [k for k in links.values() if s.id in k[1]]
+        shot = "、".join(k[0] for k in matches) or "-"
+        visual = " / ".join(k[2] for k in matches if k[2]) or "待核画面"
         text = s.text
         at = a
         options = []
+        role = "重音"
         why = "留白，让观众听清叙述。"
         if style == "tech":
             why = "待核连续帧与原声，未确认具体动作，保留人声。"
         elif re.search("翻页|翻开|纸张", visual):
+            role = "点音"
             options, why = ["paper"], "用翻页声带出新信息，需复看动作。"
         elif re.search("按键|点击|敲击", visual):
+            role = "点音"
             options, why = ["press"], "轻点提示操作完成，需复看动作。"
         elif re.search("但是|然而|可账上|没想到|却|反而|偏偏", text):
             why = "刻意留白，让反差由语气传达。"
@@ -435,7 +482,11 @@ def design(subs, board, ms, catalog, offset, analysis, style="restrained"):
             at = max(a, min(b - 180, a + 1650))
         elif re.search("关键|真正|结论|意味着|本质|答案|决定|最终", text):
             options, why = ["felt", "depth", "stone"], "轻落一次，提示结论。"
-        elif re.search("转场|切换|推镜|推进|划过", visual):
+        elif any(ids[0] == s.id and ordinary_cut(v) for _, ids, v, _ in matches):
+            role = "点音"
+            options, why = ["cut"], "普通切镜用短掠声衔接，复核新镜首帧和原声。"
+        elif re.search("转场|切换|推镜|推进|划过", visual) and not re.search(CUT_PATTERN, visual):
+            role = "点音"
             options, why = ["silk", "arc", "cut"], "轻声衔接画面，避免突兀。"
         if options:
             # A proposal only. A visual change is not proof of an action.
@@ -443,9 +494,10 @@ def design(subs, board, ms, catalog, offset, analysis, style="restrained"):
             if nearby and "悬念" not in why:
                 at = min(nearby, key=lambda x: abs(x - at))
                 visual += f" · 约 {at / 1000:g}s 有画面变化"
-            if at - last < GAP_MS:
+            gap = cue_gap(last_role, role)
+            if at - last < gap:
                 options = []
-                why = "与上一处强调很近，保留人声。"
+                why = f"与上一处声音间隔不足 {gap / 1000:g} 秒，保留人声。"
             elif max(peaks[max(0, at // 100 - 1) : at // 100 + 2] or [-96]) > -3:
                 options = []
                 why = "原声已有强峰值，先保留原声。"
@@ -457,6 +509,7 @@ def design(subs, board, ms, catalog, offset, analysis, style="restrained"):
             if options:
                 sound = min(options, key=lambda k: last_used.get(k, -1))
                 last = at
+                last_role = role
                 last_used[sound] = at
                 audio = catalog[sound]
                 local = levels[max(0, at // 100 - 2) : at // 100 + 3]

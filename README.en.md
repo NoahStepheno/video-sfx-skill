@@ -18,6 +18,8 @@ All three mixes keep the voice and music. The second uses the original edit’s 
 
 Use the local browser studio, run the CLI, or ask a coding assistant to review timing and revise the cue sheet. The default style makes sparse suggestions. The experimental `tech` style accepts a CSV of verified actions, including multiple events per subtitle. Without that CSV, it leaves the cues pending review. The tool does not separate an existing mix or compose music.
 
+Both styles allow light cues at ordinary cuts. Leave at least 1.2 seconds between independent taps and 3.8 seconds when either cue is an accent. In the [example action sheet](.agents/skills/video-sfx/references/caption-actions.csv), two independent taps before the reveal yield to that accent. The cue sheet identifies the retained event and its time. Grouped sequences keep their existing timing rules.
+
 ## Run from source
 
 Install Python 3.9+ and put `ffmpeg` and `ffprobe` on your `PATH`. Use an [FFmpeg build](https://ffmpeg.org/download.html) with libx264, AAC, PCM and audio/video filters. The core workflow needs no third-party Python packages. On Windows use `py -3` in place of `python3`.
